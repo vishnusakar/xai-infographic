@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explainable AI: Opening the Black Box</title>
+<style>
+:root{--ink:#1b2430;--mute:#5b6675;--bg:#f4f6fb;--card:#fff;--a:#3b5bdb;--b:#0b7285;--c:#d9480f;--d:#2b8a3e;--line:#dfe4ee}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+header{background:linear-gradient(135deg,#1c2b59,#3b5bdb);color:#fff;text-align:center;padding:56px 20px 48px}
+header h1{margin:0 0 10px;font-size:clamp(28px,5vw,46px)}
+header p{margin:0 auto;max-width:640px;opacity:.9;font-size:18px}
+.box{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:26px;flex-wrap:wrap;font-weight:600}
+.box span{padding:10px 18px;border-radius:10px;background:rgba(255,255,255,.15)}
+.box .bb{background:#111;border:2px dashed #aab;min-width:110px}
+main{max-width:1000px;margin:0 auto;padding:10px 18px 40px}
+section{margin:34px 0}
+.tag{display:inline-block;background:var(--a);color:#fff;border-radius:99px;padding:2px 12px;font-size:13px;font-weight:700;letter-spacing:.04em}
+h2{margin:8px 0 6px;font-size:28px}
+.lead{color:var(--mute);margin:0 0 18px;max-width:760px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--a);border-radius:12px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;font-size:15px;color:#334}
+.c2 .card{border-top-color:var(--c)}.c3 .card{border-top-color:var(--b)}.c4 .card{border-top-color:var(--d)}
+.big{font-size:30px;font-weight:800;color:var(--a);line-height:1.1}
+.c2 .big{color:var(--c)}.c3 .big{color:var(--b)}.c4 .big{color:var(--d)}
+.note{margin-top:14px;background:#fff7e6;border-left:5px solid #f59f00;padding:12px 16px;border-radius:8px;font-size:15px}
+.who{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--d)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.flow div{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}.flow b{display:block;color:var(--b)}
+.tl{border-left:4px solid var(--c);margin:16px 0 0 8px;padding-left:16px}.tl p{margin:0 0 10px;font-size:15px}.tl b{color:var(--c)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:14px;margin-top:16px}th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#e9f5ec}
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px;max-width:380px;font-size:13px;text-align:center;margin:12px 0}.cm div{padding:8px;border-radius:6px;background:#e3f2f5}.cm .h{background:none;font-weight:700}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:16px}.bad{border-top-color:#444!important}
+footer{background:#1b2430;color:#cfd6e4;padding:28px 18px;font-size:13px}
+footer div{max-width:1000px;margin:0 auto}
+footer a{color:#9ec5fe;word-break:break-all}
+footer p{margin:5px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Explainable AI: Opening the Black Box</h1>
+  <p>How we can understand, test, and trust the decisions of large language models like GPT, Claude, Gemini, and LLaMA.</p>
+  <div class="box"><span>Your question</span>→<span class="bb">? ? ?</span>→<span>AI answer</span></div>
+</header>
+<main>
+
+<section>
+  <span class="tag">1 &middot; WHAT &amp; WHY</span>
+  <h2>What is Explainable AI (XAI)?</h2>
+  <p class="lead">XAI is the work of making an AI model&rsquo;s outputs and decisions transparent and understandable to people. It matters most where AI affects real lives.</p>
+  <div class="grid">
+    <div class="card"><h3>Trust</h3><p>People rely on AI more wisely when they can see why it gave an answer.</p></div>
+    <div class="card"><h3>Safety</h3><p>Understanding the inside of a model helps catch errors, bias, and misuse early.</p></div>
+    <div class="card"><h3>Accountability</h3><p>In healthcare, finance, and law, decisions must be explained and challenged.</p></div>
+    <div class="card"><h3>Compliance</h3><p>Laws such as the EU AI Act now require transparency about AI systems.</p></div>
+  </div>
+  <h3 style="margin:22px 0 8px">Black box vs. glass box: a loan example</h3>
+  <div class="two">
+    <div class="card bad"><div class="who" style="color:#444">Without explainability</div><p>A bank&rsquo;s AI denies a loan. The applicant is told only &ldquo;the model said no.&rdquo; Nobody can check for error or bias, or fix it.</p></div>
+    <div class="card"><div class="who">With explainability</div><p>The same denial comes with the main factors behind it, such as a high debt-to-income ratio. The applicant can respond, and the bank can audit the decision.</p></div>
+  </div>
+  <p class="lead" style="margin-top:8px;font-size:13px">Illustrative scenario created for this graphic.</p>
+</section>
+
+<section class="c2">
+  <span class="tag" style="background:var(--c)">2 &middot; CHALLENGES</span>
+  <h2>Why is it so hard to explain LLMs?</h2>
+  <p class="lead">Their decisions are spread across billions of parameters, and no single part explains an answer.</p>
+  <div class="grid">
+    <div class="card"><div class="big">Billions</div><h3>Complexity &amp; opacity</h3><p>Answers emerge from tangled, non-linear interactions across the whole network.</p></div>
+    <div class="card"><div class="big">After the fact</div><h3>Post-hoc explanations</h3><p>A model&rsquo;s written explanation may not match how it really reached the answer, which can mislead users.</p></div>
+    <div class="card"><div class="big">Garbage in</div><h3>Data quality &amp; bias</h3><p>Models absorb the biases and noise in their training data, so unfair outputs can persist.</p></div>
+    <div class="card"><div class="big">Moving rules</div><h3>Regulation</h3><p>The EU AI Act&rsquo;s transparency duties applied from 2 Aug 2026, while high-risk rules were pushed to Dec 2027 and Aug 2028.</p></div>
+  </div>
+  <div class="note"><b>Case in point:</b> Anthropic&rsquo;s interpretability research found cases where the reasoning a model claimed did not match the steps it actually took internally. This is why a fluent explanation is not proof of a faithful one.</div>
+  <h3 style="margin:22px 0 0">EU AI Act: key transparency and compliance dates</h3>
+  <div class="tl">
+    <p><b>Aug 2025:</b> Rules for general-purpose AI models already in force.</p>
+    <p><b>2 Aug 2026:</b> Main transparency duties, such as telling users they are talking to an AI, begin to apply.</p>
+    <p><b>2 Dec 2026:</b> Deadline to label or mark AI-generated content.</p>
+    <p><b>2 Dec 2027:</b> High-risk obligations for stand-alone systems (hiring, education, credit) take effect after a delay.</p>
+    <p><b>2 Aug 2028:</b> High-risk obligations for AI built into regulated products.</p>
+  </div>
+</section>
+
+<section class="c3">
+  <span class="tag" style="background:var(--b)">3 &middot; VALIDATION &amp; METRICS</span>
+  <h2>How do we check a model is reliable?</h2>
+  <p class="lead">Explanations only help if the model is tested. Validation and metrics turn &ldquo;it seems fine&rdquo; into evidence.</p>
+  <div class="grid">
+    <div class="card"><h3>Held-out testing</h3><p>Score the model on data it never saw. Cross-validation repeats this on different slices to avoid a lucky result.</p></div>
+    <div class="card"><h3>Core metrics</h3><p><b>Accuracy</b>: how often it is right. <b>Precision</b>: how trustworthy its positives are. <b>Recall</b>: how many real cases it finds. <b>F1</b>: balances the last two.</p></div>
+    <div class="card"><h3>Stress tests</h3><p>Red teaming and bias checks probe edge cases and misuse before release.</p></div>
+    <div class="card"><h3>Explanation checks</h3><p>Researchers test whether an explanation is faithful, for example by changing inputs and seeing if outputs shift as predicted.</p></div>
+  </div>
+  <h3 style="margin:22px 0 0">The trust loop</h3>
+  <div class="flow">
+    <div><b>1. Test</b>Run the model on unseen data and edge cases.</div>
+    <div><b>2. Measure</b>Score it with precision, recall, F1, and more.</div>
+    <div><b>3. Explain</b>Use interpretability tools to see why it erred.</div>
+    <div><b>4. Monitor</b>Keep checking after launch and fix problems.</div>
+  </div>
+  <h3 style="margin:18px 0 0">Reading the confusion matrix</h3>
+  <div class="cm"><div class="h"></div><div class="h">Predicted yes</div><div class="h">Predicted no</div>
+    <div class="h">Actually yes</div><div>True positive (TP)</div><div>False negative (FN)</div>
+    <div class="h">Actually no</div><div>False positive (FP)</div><div>True negative (TN)</div></div>
+  <p style="font-size:14px;margin:0 0 6px"><b>Accuracy</b> = (TP+TN) &divide; all &nbsp;|&nbsp; <b>Precision</b> = TP &divide; (TP+FP) &nbsp;|&nbsp; <b>Recall</b> = TP &divide; (TP+FN) &nbsp;|&nbsp; <b>F1</b> = 2&times;P&times;R &divide; (P+R)</p>
+  <p style="font-size:14px;margin:0">Why it builds trust: a medical AI with high recall misses few illnesses, and one with high precision rarely raises false alarms. Reporting both makes the model accountable.</p>
+  <div class="note"><b>Key idea:</b> one number is never enough. Two models can share the same accuracy yet make very different mistakes, so teams read several metrics together.</div>
+</section>
+
+<section class="c4">
+  <span class="tag" style="background:var(--d)">4 &middot; SOLUTIONS</span>
+  <h2>What are the industry leaders doing?</h2>
+  <p class="lead">Major labs are building tools to look inside models and to monitor how they reason.</p>
+  <div class="grid">
+    <div class="card"><div class="who">Anthropic</div><h3>Circuit tracing</h3><p>Builds &ldquo;attribution graphs&rdquo; that partly reveal the internal steps a model took to produce an output. Open-sourced in May 2025.</p></div>
+    <div class="card"><div class="who">OpenAI</div><h3>Thought monitoring &amp; sparse circuits</h3><p>Monitors reasoning models&rsquo; chains of thought to spot misbehavior, and trains simpler &ldquo;sparse&rdquo; models whose circuits are easier to read (Nov 2025).</p></div>
+    <div class="card"><div class="who">Google DeepMind</div><h3>Gemma Scope</h3><p>An open set of 400+ sparse autoencoders for Gemma 2 that act like a microscope on model features (July 2024).</p></div>
+    <div class="card"><div class="who">Meta</div><h3>Captum</h3><p>Open-source PyTorch library of attribution methods that show which inputs most influenced a prediction.</p></div>
+  </div>
+  <h3 style="margin:22px 0 0">The explainability toolkit</h3>
+  <table>
+    <tr><th>Technique</th><th>What it shows</th><th>Example</th></tr>
+    <tr><td>Feature attribution</td><td>Which input words or features pushed the answer</td><td>Meta&rsquo;s Captum (Integrated Gradients, LIME, SHAP)</td></tr>
+    <tr><td>Sparse autoencoders</td><td>Concepts (&ldquo;features&rdquo;) active inside the model</td><td>Google DeepMind&rsquo;s Gemma Scope</td></tr>
+    <tr><td>Circuit tracing</td><td>Step-by-step internal pathways behind one output</td><td>Anthropic&rsquo;s attribution graphs</td></tr>
+    <tr><td>Chain-of-thought monitoring</td><td>The model&rsquo;s written reasoning, checked for misbehavior</td><td>OpenAI&rsquo;s monitorability research</td></tr>
+    <tr><td>Chain-of-thought prompting</td><td>A step-by-step answer when a user asks the model to explain</td><td>Available in ChatGPT, Claude, and Gemini</td></tr>
+  </table>
+  <div class="note"><b>Still early:</b> these methods explain only parts of what a model does, so transparency remains an active research goal.</div>
+</section>
+
+</main>
+<footer><div>
+  <p><b>Sources</b></p>
+  <p>Anthropic. (2025). Open-sourcing circuit tracing tools. <a href="https://www.anthropic.com/research/open-source-circuit-tracing">anthropic.com/research/open-source-circuit-tracing</a></p>
+  <p>OpenAI. (2025). Understanding neural networks through sparse circuits. <a href="https://openai.com/index/understanding-neural-networks-through-sparse-circuits">openai.com/index/understanding-neural-networks-through-sparse-circuits</a></p>
+  <p>Guan, M. Y., et al. (2025). Monitoring monitorability. OpenAI. <a href="https://arxiv.org/abs/2512.18311">arxiv.org/abs/2512.18311</a></p>
+  <p>Google DeepMind. (2024). Gemma Scope. <a href="https://deepmind.google/discover/blog/gemma-scope-helping-the-safety-community-shed-light-on-the-inner-workings-of-language-models/">deepmind.google (Gemma Scope blog)</a></p>
+  <p>Kokhlikyan, N., et al. (2020). Captum: A unified and generic model interpretability library for PyTorch. <a href="https://arxiv.org/abs/2009.07896">arxiv.org/abs/2009.07896</a></p>
+  <p>Cooley. (2026). Digital AI omnibus delays key deadlines, introduces new rules. <a href="https://cdp.cooley.com/digital-ai-omnibus-delays-key-deadlines-introduces-new-rules/">cdp.cooley.com</a></p>
+  <p>Anthropic circuit-tracing findings summarized in VentureBeat. <a href="https://venturebeat.com/ai/anthropic-scientists-expose-how-ai-actually-thinks-and-discover-it-secretly-plans-ahead-and-sometimes-lies">venturebeat.com</a></p>
+  <p>European Commission, Digital Omnibus on AI (adopted 2026); see summary at <a href="https://www.akos-rs.si/en/umetna-inteligenca/explore/frequently-asked-questions-and-answers/digital-omnibus-on-artificial-intelligence">akos-rs.si</a></p>
+</div></footer>
+</body>
+</html>
